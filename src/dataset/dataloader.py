@@ -6,7 +6,10 @@ from torch.utils.data import DataLoader
 from torchvision import transforms
 from torchvision.transforms import InterpolationMode
 
-from dataset import SkinCancerDataset
+if __package__:
+    from .dataset import SkinCancerDataset
+else:
+    from dataset import SkinCancerDataset
 
 
 

@@ -37,6 +37,3 @@ class SkinCancerCNN(nn.Module):
     def forward(self, x):
         x = self.features(x)
         return self.classifier(x)
-
-
-model = SkinCancerCNN(num_classes=7)
