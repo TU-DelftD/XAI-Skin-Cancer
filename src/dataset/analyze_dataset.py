@@ -195,10 +195,6 @@ def validate_files(df):
     }
 
 
-# =========================
-# 5. Check duplicates
-# =========================
-
 def check_duplicates(df):
     print("\n===== DUPLICATE CHECK =====")
 
@@ -263,9 +259,6 @@ def check_metadata(df):
         )
 
 
-# =========================
-# Main
-# =========================
 
 def main():
     print("\nHAM10000 DATASET ANALYSIS")
