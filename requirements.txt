@@ -1,0 +1,7 @@
+kagglehub
+numpy
+matplotlib
+pandas
+scikit-learn
+torch
+torchvision

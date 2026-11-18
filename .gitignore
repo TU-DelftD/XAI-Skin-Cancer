@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+
+/venv
+
+/src/dataset/data
+
+/src/dataset/results
