@@ -13,7 +13,7 @@ if not __package__:
 from .dataset.dataloader import create_dataloaders
 from .dataset.dataset import CLASSES
 from .evaluation.evaluation import evaluate
-from .models.CNN import SkinCancerCNN
+from .models.CNN import SkinCancerCNN, save_cnn
 from .imbalance.class_weights import calculate_class_weights
 from .imbalance.augmentation import strong_augmentation
 from .imbalance.downsampling import DownsamplingSampler
@@ -28,6 +28,7 @@ def main():
     parser.add_argument("--class-weights", action="store_true")
     parser.add_argument("--strong-augmentation", action="store_true")
     parser.add_argument("--downsampling", action="store_true")
+    parser.add_argument("--save-checkpoint", type=Path, help="Save CNN weights after training")
     args = parser.parse_args()
     if args.class_weights and args.downsampling:
         parser.error("Choose class weights or downsampling to avoid correcting imbalance twice")
@@ -58,6 +59,9 @@ def main():
     train(model, train_loader, val_loader, optimizer,
           epochs=args.epochs, device=device, num_classes=len(CLASSES),
           class_weights=class_weights)
+    if args.save_checkpoint is not None:
+        save_cnn(model, args.save_checkpoint)
+        print(f"Checkpoint saved to {args.save_checkpoint}", flush=True)
     metrics = evaluate(model, test_loader, torch.nn.CrossEntropyLoss(),
                        device, num_classes=len(CLASSES))
     print_metrics("Test", metrics)

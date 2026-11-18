@@ -5,3 +5,6 @@ pandas
 scikit-learn
 torch
 torchvision
+lime
+scikit-image
+Pillow
