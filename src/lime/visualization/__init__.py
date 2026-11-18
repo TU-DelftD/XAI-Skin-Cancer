@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from skimage.segmentation import mark_boundaries
 
-from .evaluation import feature_importance
+from ..evaluation import feature_importance
 
 
 def _axes(ax):
