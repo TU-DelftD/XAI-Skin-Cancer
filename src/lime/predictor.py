@@ -41,7 +41,7 @@ def make_predict_fn(model, device, transform=None):
     if transform is None:
         transform = get_transforms(train=False)
 
-    @torch.no_grad()
+    @torch.inference_mode()
     def predict_fn(images):
         batch = torch.stack([transform(Image.fromarray(image)) for image in images])
         return model(batch.to(device)).softmax(dim=1).cpu().numpy()
