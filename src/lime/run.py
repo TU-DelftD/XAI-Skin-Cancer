@@ -13,6 +13,10 @@ def main():
     parser.add_argument("--checkpoint", type=Path, required=True, help="Saved model checkpoint")
     parser.add_argument("--num-samples", type=int, default=1000)
     parser.add_argument("--random-state", type=int, default=42)
+    parser.add_argument(
+        "--legacy-segmentation", action="store_true",
+        help="Use LIME's default Quickshift settings and write to results/lime_legacy",
+    )
     parser.add_argument("--mask", type=Path, help="Optional binary lesion mask")
     parser.add_argument("--target-class", help="Class code to explain (default: CNN top prediction)")
     parser.add_argument("--comparison-class", help="Second class code (default: highest other prediction)")
@@ -77,6 +81,7 @@ def main():
     explanation = explain_image(
         image, predict_fn, args.num_samples, args.random_state,
         labels=(comparison_index, class_index), model_regressor=regressor,
+        legacy_segmentation=args.legacy_segmentation,
     )
     class_name = classes[class_index]
     num_features = 5
@@ -89,7 +94,7 @@ def main():
         "lime_parameters": {
             "num_samples": args.num_samples,
             "random_state": args.random_state,
-            "segmentation": "quickshift",
+            "segmentation": "lime_default_quickshift" if args.legacy_segmentation else "quickshift",
             "highlighted_features_per_sign": num_features,
         },
         "local_surrogate_r2": local_fidelity(explanation, class_index),
@@ -105,8 +110,9 @@ def main():
         positive = contribution_mask(explanation, class_index, True, num_features)
         metrics["positive_region_overlap"] = mask_alignment(positive, lesion_mask)
 
-    output = Path("results") / "lime" / args.image.stem
+    output = Path("results") / ("lime_legacy" if args.legacy_segmentation else "lime") / args.image.stem
     output.mkdir(parents=True, exist_ok=True)
+    np.save(output / f"{args.image.stem}_superpixels.npy", explanation.segments)
     plt.close(plot_segmentation(explanation, output / "segmentation.png"))
     plt.close(plot_contributions(
         explanation, class_index, True, output / "positive_regions.png",

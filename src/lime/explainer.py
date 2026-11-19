@@ -1,6 +1,8 @@
 from lime import lime_image
 from sklearn.linear_model import Ridge
 
+from ..segmentation import BLACK_MASK_VALUE, generate_superpixels
+
 
 class RecordingRidge(Ridge):
     """Keep the data and predictions from the most recent LIME fit."""
@@ -16,14 +18,20 @@ class RecordingRidge(Ridge):
 
 def explain_image(
     image, predict_fn, num_samples=1000, random_state=42, *,
-    labels=None, segmentation_fn=None, model_regressor=None,
+    labels=None, segmentation_fn=None, model_regressor=None, legacy_segmentation=False,
 ):
     """Explain the top prediction or the specified labels in order."""
+    if segmentation_fn is None and not legacy_segmentation:
+        segments = generate_superpixels(image)
+
+        def segmentation_fn(_image):
+            return segments
+
     explainer = lime_image.LimeImageExplainer(random_state=random_state)
     explanation = explainer.explain_instance(
         image, predict_fn, labels=labels, top_labels=1 if labels is None else None,
         num_samples=num_samples, segmentation_fn=segmentation_fn,
-        model_regressor=model_regressor,
+        hide_color=BLACK_MASK_VALUE, model_regressor=model_regressor,
     )
     if labels is not None:
         # LIME 0.2.0.1 retains only the final label's score and prediction.
