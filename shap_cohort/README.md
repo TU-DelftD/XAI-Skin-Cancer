@@ -18,15 +18,14 @@ SHA-256 of the committed CSV: `082e32c390e90dc570bb61fbf63aa00d4d106f964663c60f5
 
 ## Superpixels (shared by SHAP and LIME)
 
-```python
-from PIL import Image
-import numpy as np
-from skimage.segmentation import quickshift   # scikit-image==0.25.2
+Both methods use the team configuration in `src/segmentation.py` (commit 42a589b) on the **original** 600×450 photo, and fill hidden superpixels with black:
 
-rgb = np.asarray(Image.open(f"images/{image_id}.jpg").convert("RGB"))  # original 600x450, no resize
-segments = quickshift(rgb, kernel_size=4, max_dist=200, ratio=0.2, sigma=0, convert2lab=True, rng=42)
+```python
+from src.segmentation import generate_superpixels   # scikit-image==0.25.2
+segments = generate_superpixels(rgb)  # quickshift(kernel_size=3, max_dist=6, ratio=0.5, sigma=0, convert2lab=True, rng=42)
 ```
 
-* **Deterministic.** Quickshift's only random step is a tie-breaking draw from `numpy.random.default_rng(rng)`. Two separate processes produced the same map bit for bit. Seeds 43 and 102 produce different maps, so the seed must stay at 42.
-* **Matches LIME's default today, but only by accident.** `LimeImageExplainer(random_state=42)` draws its own segmentation seed (102). We checked this with `lime` 0.2.0.1 and scikit-image 0.25.2: Quickshift no longer has a `random_seed` argument (it is now `rng`), so LIME silently drops it and Quickshift uses its default `rng=42`. With a scikit-image version that still accepts `random_seed`, LIME would segment with seed 102 instead. Pass the shared map through `segmentation_fn`; don't rely on the default.
-* **Resizing changes the map.** Segment the original photo. The model's own 224×224 resize belongs inside `predict_fn`.
+* **Deterministic.** Quickshift's only random step is a tie-breaking draw from `numpy.random.default_rng(rng)`. Two separate processes produced bit-identical maps. A different seed produces a different map.
+* **Checked against the SHAP notebook.** For all 35 images, `generate_superpixels()` and the SHAP notebook gave the same maps (762–1302 superpixels, median 907). The SHAP notebook stores a SHA-256 of every map in `segmentation_hashes.csv`.
+* **Pin scikit-image to 0.25.2.** `requirements.txt` does not pin it, and another release may segment differently.
+* **Don't use `--legacy-segmentation` for the comparison.** LIME's default segmenter (4/200/0.2) produces different maps.
