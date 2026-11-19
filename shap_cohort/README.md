@@ -25,7 +25,7 @@ from src.segmentation import generate_superpixels   # scikit-image==0.25.2
 segments = generate_superpixels(rgb)  # quickshift(kernel_size=3, max_dist=6, ratio=0.5, sigma=0, convert2lab=True, rng=42)
 ```
 
-* **Deterministic.** Quickshift's only random step is a tie-breaking draw from `numpy.random.default_rng(rng)`. Two separate processes produced bit-identical maps. A different seed produces a different map.
+* **Deterministic on one platform, almost identical across platforms.** Quickshift's only random step is a tie-breaking draw from `numpy.random.default_rng(rng)`, so repeated runs on the same machine give bit-identical maps. Between a Windows laptop and Kaggle (Linux), with the same photos, versions and seed, 23 of 35 maps were identical. The other 12 differed in only **388 of 9.45 million pixels (0.004 %)**, with the same number of superpixels. The NumPy version made no difference, so these are platform floating-point differences at tie points. **Load the shared `.npy` maps from the SHAP export instead of recomputing them.**
 * **Checked against the SHAP notebook.** For all 35 images, `generate_superpixels()` and the SHAP notebook gave the same maps (762–1302 superpixels, median 907). The SHAP notebook stores a SHA-256 of every map in `segmentation_hashes.csv`.
 * **Pin scikit-image to 0.25.2.** `requirements.txt` does not pin it, and another release may segment differently.
 * **Don't use `--legacy-segmentation` for the comparison.** LIME's default segmenter (4/200/0.2) produces different maps.
