@@ -1,0 +1,36 @@
+image_id,lesion_id,diagnosis,group,team_prediction,rank,dx_type,split,rule,kind
+ISIC_0029830,HAM_0006024,AKIEC,AKIEC_reference,,1,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0026083,HAM_0000552,AKIEC,AKIEC_reference,,2,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0024843,HAM_0004376,AKIEC,AKIEC_reference,,3,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0026984,HAM_0001903,AKIEC,AKIEC_reference,,4,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0025696,HAM_0002472,AKIEC,AKIEC_reference,,5,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0027117,HAM_0006351,BCC,BCC_misclassified_as_NV,NV,1,histo,test,first distinct lesions in Cancer_Misclassified_As_Mole.csv,error
+ISIC_0028084,HAM_0004940,BCC,BCC_misclassified_as_NV,NV,2,histo,test,first distinct lesions in Cancer_Misclassified_As_Mole.csv,error
+ISIC_0028095,HAM_0001926,BCC,BCC_misclassified_as_NV,NV,3,histo,test,first distinct lesions in Cancer_Misclassified_As_Mole.csv,error
+ISIC_0028653,HAM_0005837,BCC,BCC_misclassified_as_NV,NV,4,histo,test,first distinct lesions in Cancer_Misclassified_As_Mole.csv,error
+ISIC_0028928,HAM_0002998,BCC,BCC_misclassified_as_NV,NV,5,histo,test,first distinct lesions in Cancer_Misclassified_As_Mole.csv,error
+ISIC_0029791,HAM_0005708,BKL,BKL_reference,,1,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0033041,HAM_0002040,BKL,BKL_reference,,2,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0029770,HAM_0004928,BKL,BKL_reference,,3,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0029836,HAM_0007571,BKL,BKL_reference,,4,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0026070,HAM_0002268,BKL,BKL_reference,,5,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0025668,HAM_0007051,DF,DF_reference,,1,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0027626,HAM_0004371,DF,DF_reference,,2,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0024973,HAM_0007227,DF,DF_reference,,3,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0028926,HAM_0000720,DF,DF_reference,,4,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0024845,HAM_0003487,DF,DF_reference,,5,consensus,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0024313,HAM_0002869,MEL,MEL_misclassified_as_NV,NV,1,histo,test,first distinct lesions in Cancer_Misclassified_As_Mole.csv,error
+ISIC_0025520,HAM_0005600,MEL,MEL_misclassified_as_NV,NV,2,histo,test,first distinct lesions in Cancer_Misclassified_As_Mole.csv,error
+ISIC_0026475,HAM_0006965,MEL,MEL_misclassified_as_NV,NV,3,histo,test,first distinct lesions in Cancer_Misclassified_As_Mole.csv,error
+ISIC_0026868,HAM_0005251,MEL,MEL_misclassified_as_NV,NV,4,histo,test,first distinct lesions in Cancer_Misclassified_As_Mole.csv,error
+ISIC_0027125,HAM_0003182,MEL,MEL_misclassified_as_NV,NV,5,histo,test,first distinct lesions in Cancer_Misclassified_As_Mole.csv,error
+ISIC_0032769,HAM_0004444,NV,NV_reference,,1,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0029953,HAM_0002793,NV,NV_reference,,2,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0025346,HAM_0000000,NV,NV_reference,,3,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0028643,HAM_0005537,NV,NV_reference,,4,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0033516,HAM_0005083,NV,NV_reference,,5,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0026092,HAM_0002914,VASC,VASC_reference,,1,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0032614,HAM_0006946,VASC,VASC_reference,,2,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0029404,HAM_0002692,VASC,VASC_reference,,3,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0033749,HAM_0001852,VASC,VASC_reference,,4,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
+ISIC_0031950,HAM_0005158,VASC,VASC_reference,,5,histo,test,"histo first, then sha256('42:'+image_id), one image per lesion",reference
