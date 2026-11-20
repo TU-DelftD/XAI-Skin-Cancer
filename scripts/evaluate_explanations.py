@@ -38,6 +38,10 @@ from src.lime.evaluation import superpixel_attributions
 from src.lime.predictor import load_model, make_predict_fn
 from src.segmentation import BLACK_MASK_VALUE, QUICKSHIFT_PARAMETERS, generate_superpixels
 
+QUICKSHIFT_EXPERIMENTS = {
+    "quickshift_k5_d20_r05": {**QUICKSHIFT_PARAMETERS, "kernel_size": 5, "max_dist": 20},
+}
+
 METRICS = {
     "deletion_auc": "Deletion AUC (lower)",
     "insertion_auc": "Insertion AUC (higher)",
@@ -237,7 +241,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, default=ROOT / "best.pt")
     parser.add_argument("--images", type=Path, default=ROOT / "images.txt")
-    parser.add_argument("--output", type=Path, default=ROOT / "results" / "evaluation")
+    parser.add_argument("--experiment", choices=QUICKSHIFT_EXPERIMENTS,
+                        help="Use a named Quickshift preset and its results directory")
+    parser.add_argument("--output", type=Path,
+                        help="Override the parent directory for the new run")
     parser.add_argument("--num-samples", type=int, default=1000)
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--seed", type=int, default=42)
@@ -245,6 +252,9 @@ def main():
     parser.add_argument("--target-class", help="Class code (default: CNN's top class per image)")
     parser.add_argument("--probability-threshold", type=float, default=0.05)
     args = parser.parse_args()
+    quickshift_parameters = QUICKSHIFT_EXPERIMENTS.get(args.experiment, QUICKSHIFT_PARAMETERS)
+    if args.output is None:
+        args.output = ROOT / "results" / (args.experiment or "evaluation")
     if (args.num_samples < 2 or args.batch_size < 1 or (args.limit is not None and args.limit < 1)
             or not 0 <= args.seed < 2**32 or not 0 < args.probability_threshold <= 1):
         parser.error("Invalid sample count, batch size, limit, seed or probability threshold")
@@ -276,7 +286,7 @@ def main():
         **{key: str(value.resolve()) if isinstance(value, Path) else value
            for key, value in vars(args).items()},
         "image_ids": image_ids, "device": str(device), "cnn_transform": repr(transform),
-        "quickshift": QUICKSHIFT_PARAMETERS, "black_rgb": [BLACK_MASK_VALUE] * 3,
+        "quickshift": quickshift_parameters, "black_rgb": [BLACK_MASK_VALUE] * 3,
         "perturbations": PERTURBATION_SETTINGS,
         "metric_backends": {
             "faithfulness": "signed superpixel flipping with NumPy trapezoidal AUC",
@@ -302,7 +312,7 @@ def main():
         try:
             with Image.open(path) as source:
                 image = np.asarray(source.convert("RGB"))
-            segments = generate_superpixels(image)
+            segments = generate_superpixels(image, parameters=quickshift_parameters)
             original, black = predict(np.stack((image, np.full_like(image, BLACK_MASK_VALUE))))
             target = int(original.argmax()) if args.target_class is None else classes.index(args.target_class)
             row["target_class"] = shap_row["target_class"] = classes[target]

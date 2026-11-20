@@ -16,8 +16,12 @@ QUICKSHIFT_PARAMETERS = {
 BLACK_MASK_VALUE = 0
 
 
-def generate_superpixels(image: np.ndarray) -> np.ndarray:
+def generate_superpixels(
+    image: np.ndarray, *, parameters: dict | None = None,
+) -> np.ndarray:
     """Segment the original RGB image into consecutive, zero-based labels."""
-    segments = quickshift(image, **QUICKSHIFT_PARAMETERS)
+    if parameters is None:
+        parameters = QUICKSHIFT_PARAMETERS
+    segments = quickshift(image, **parameters)
     _, labels = np.unique(segments, return_inverse=True)
     return labels.reshape(segments.shape)

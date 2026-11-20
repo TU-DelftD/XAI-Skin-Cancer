@@ -13,6 +13,18 @@ results/evaluation_smoke`. The default uses all listed images and 1000 samples f
 each LIME fit. CUDA is used when available. The seed defaults to 42 and can be
 changed with `--seed` without changing the shared Quickshift seed.
 
+Use the following command to select kernel size 5, maximum distance 20,
+and ratio 0.5.
+
+```bash
+venv/bin/python scripts/evaluate_explanations.py --experiment quickshift_k5_d20_r05
+```
+
+Each invocation creates a fresh run under `results/quickshift_k5_d20_r05/`.
+The run's `config.json` records the effective Quickshift settings and black
+mask value. External SHAP code can load `images/<id>/segments.npy` from that
+run to use the exact label map used by LIME.
+
 The target defaults to the CNN's top class on the original image. Use
 `--target-class` to select another class from the checkpoint. The target stays
 fixed across all perturbations and metrics. Quickshift runs once on the original
@@ -69,8 +81,9 @@ venv/bin/python -m pip install quantus==0.6.0 captum==0.9.0
 
 ## Outputs
 
-Each invocation creates a fresh `results/evaluation/run_<timestamp>_<id>/`
-directory. `--output` changes the parent directory.
+By default, each invocation creates a fresh
+`results/evaluation/run_<timestamp>_<id>/` directory. `--output` overrides
+the parent directory for either experiment.
 
 - `metrics.csv` contains per-image metrics, original and black-image predictions,
   both target probabilities, LIME R², superpixel count and lesion area.
