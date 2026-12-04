@@ -96,7 +96,8 @@ segmentation map, and black masking strategy for both methods. Compare
 explanations for the same target class using the same CNN model, checkpoint
 and preprocessing.
 """
-    Path(__file__).with_name("SHAP_SEGMENTATION.md").write_text(document, encoding="utf-8")
+    output = Path(__file__).resolve().parents[1] / "docs" / "SHAP_SEGMENTATION.md"
+    output.write_text(document, encoding="utf-8")
 
 
 if __name__ == "__main__":

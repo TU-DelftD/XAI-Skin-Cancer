@@ -36,7 +36,7 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--image', type=Path)
     source.add_argument('--folder', type=Path)
-    parser.add_argument('--weights', type=Path, default=Path('model/best.pt'))
+    parser.add_argument('--weights', type=Path, default=Path(__file__).resolve().parents[1] / 'model' / 'best.pt')
     parser.add_argument('--output', type=Path, help='CSV output (default: predictions.csv for a folder)')
     parser.add_argument('--batch-size', type=int, default=32)
     parser.add_argument('--device', choices=('auto', 'cpu', 'cuda'), default='auto')

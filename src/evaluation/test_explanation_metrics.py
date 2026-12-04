@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 
 from scripts.evaluate_explanations import evaluate_method, read_image_ids, write_csv
-from src.evaluation_metrics import (
+from src.evaluation.explanation_metrics import (
     attribution_mass_inside_lesion,
     attribution_similarity,
     curve_auc,

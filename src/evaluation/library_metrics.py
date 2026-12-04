@@ -3,7 +3,7 @@
 import numpy as np
 import torch
 
-from ..evaluation_metrics import mask_superpixels
+from .explanation_metrics import mask_superpixels
 
 
 def localisation_diagnostics(quantus, segments, weights, lesion):
