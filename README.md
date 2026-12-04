@@ -1,8 +1,8 @@
 # Explainable AI for Skin Lesion Classification
 
-**ENHANCE group project · Technische Universität Berlin (TU Berlin)**
+**ENHANCE group project · Delft University of Technology (TU Delft)**
 
-We built this project as a team during an ENHANCE study visit to TU Berlin. We trained a **ResNet-50** to classify dermoscopic images into seven skin lesion categories, including melanoma. We then explored which image regions influenced individual predictions and how to test those explanations.
+We built this project as a team during an ENHANCE study visit to TU Delft. We trained a **ResNet-50** to classify dermoscopic images into seven skin lesion categories, including melanoma. We then explored which image regions influenced individual predictions and how to test those explanations.
 
 ## Model and dataset
 
