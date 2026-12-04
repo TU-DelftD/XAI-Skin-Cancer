@@ -8,15 +8,16 @@ ResNet-50 trained on Dataset B, with 18 duplicate training records removed.
 - 50 epochs, no extra augmentation; best checkpoint: epoch 34
 - Validation accuracy: 83.6%; macro-F1: 73.5%; melanoma recall: 61.0%
 
-## Files
+## Repository layout
 
-- `model/best.pt` – trained weights
-- `model/config.json` – original settings
-- `dataset_B.csv` – original split
-- `predict.py` – single-image or batch predictions
-- `train_resnet50.py` – optional retraining
+- `data/splits/dataset_B.csv` contains the original split. `data/evaluation/images.txt` lists the images for explanation evaluation.
+- `src/dataset/data/` holds local HAM10000 images, masks, and metadata.
+- `model/` holds the local ResNet-50 checkpoint (`best.pt`) and its training settings (`config.json`).
+- `scripts/` contains the entry points for prediction, retraining, and explanation evaluation. `src/` contains the reusable code.
+- `artifacts/resnet50/` contains the saved validation report, misclassification list, and Grad-CAM image. `artifacts/lime/ISIC_0029830/` contains the saved deletion and insertion curves.
+- `results/` holds generated experiment runs. See the [evaluation guide](docs/EVALUATION.md) and [SHAP segmentation settings](docs/SHAP_SEGMENTATION.md).
 
-Dataset needed for retraining
+Run the commands below from the repository root. Prediction and explanation evaluation use the local checkpoint at `model/best.pt` by default.
 
 ## Install
 
@@ -33,13 +34,13 @@ python -m pip install torch torchvision pillow numpy pandas scikit-learn
 One image:
 
 ```bash
-python predict.py --image /path/to/image.jpg
+python scripts/predict.py --image /path/to/image.jpg
 ```
 
 All images in a folder:
 
 ```bash
-python predict.py --folder /path/to/images --batch-size 32 --output predictions.csv
+python scripts/predict.py --folder /path/to/images --batch-size 32 --output predictions.csv
 ```
 
 To include subfolders, add `--recursive`. To specify weights, add `--weights /path/to/best.pt`. To run without a GPU, add `--device cpu`.
@@ -51,7 +52,7 @@ To include subfolders, add `--recursive`. To specify weights, add `--weights /pa
 Download the original HAM10000 images, then run:
 
 ```bash
-python train_resnet50.py --split dataset_B.csv --data-root /path/to/HAM10000 --output results --device auto
+python scripts/train_resnet50.py --split data/splits/dataset_B.csv --data-root /path/to/HAM10000 --output results --device auto
 ```
 
 This creates new weights at `results/best.pt`. It does not change the supplied model.
@@ -59,5 +60,5 @@ This creates new weights at `results/best.pt`. It does not change the supplied m
 For your own split, create a CSV with `image_id`, `label` and `split` columns (`train`, `val`, `test`). Keep images of the same lesion together.
 
 ```bash
-python train_resnet50_b.py --split my_splits.csv --allow-custom-split --data-root /path/to/HAM10000 --output my_results --device auto
+python scripts/train_resnet50.py --split my_splits.csv --allow-custom-split --data-root /path/to/HAM10000 --output my_results --device auto
 ```

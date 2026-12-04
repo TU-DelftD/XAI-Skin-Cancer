@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 from scipy.stats import spearmanr
 
-from .segmentation import BLACK_MASK_VALUE
+from ..segmentation import BLACK_MASK_VALUE
 
 PERTURBATION_SETTINGS = {
     "brightness_multiplier": 1.02,

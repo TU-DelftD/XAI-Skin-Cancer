@@ -2,13 +2,9 @@
 __pycache__/
 *.pyc
 
-/venv
-
-/src/dataset/data
+/venv/
+/src/dataset/data/
+/src/dataset/results/
+/results/
 
 best.pt
-
-/src/dataset/results
-
-
-/results

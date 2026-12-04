@@ -25,7 +25,7 @@ from PIL import Image
 from src.dataset.dataloader import DATA_DIR
 from src.evaluation.artifacts import save_attributions, save_image_context
 from src.evaluation.library_metrics import coalition_infidelity, localisation_diagnostics
-from src.evaluation_metrics import (
+from src.evaluation.explanation_metrics import (
     PERTURBATION_SETTINGS,
     attribution_mass_inside_lesion,
     attribution_similarity,
@@ -239,8 +239,8 @@ def summarize(output, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checkpoint", type=Path, default=ROOT / "best.pt")
-    parser.add_argument("--images", type=Path, default=ROOT / "images.txt")
+    parser.add_argument("--checkpoint", type=Path, default=ROOT / "model" / "best.pt")
+    parser.add_argument("--images", type=Path, default=ROOT / "data" / "evaluation" / "images.txt")
     parser.add_argument("--experiment", choices=QUICKSHIFT_EXPERIMENTS,
                         help="Use a named Quickshift preset and its results directory")
     parser.add_argument("--output", type=Path,

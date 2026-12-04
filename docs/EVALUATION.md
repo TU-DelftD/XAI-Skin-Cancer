@@ -3,10 +3,10 @@
 Run from the repository root with the project's Python environment:
 
 ```bash
-venv/bin/python scripts/evaluate_explanations.py --checkpoint best.pt
+venv/bin/python scripts/evaluate_explanations.py --checkpoint model/best.pt
 ```
 
-The script reads the numbered `images.txt` table row by row, left to right.
+The script reads the numbered `data/evaluation/images.txt` table row by row, left to right.
 It resolves identifiers to `src/dataset/data/images/<id>.jpg` and reports missing
 or failed images. For a quick check, add `--limit 1 --num-samples 16 --output
 results/evaluation_smoke`. The default uses all listed images and 1000 samples for
@@ -31,7 +31,7 @@ fixed across all perturbations and metrics. Quickshift runs once on the original
 RGB image. Both perturbation experiments keep that map fixed and black masking
 happens before the existing CNN transform resizes and normalizes the RGB image.
 LIME supplies a signed coefficient for every superpixel. The common functions
-in `src/evaluation_metrics.py` can also evaluate SHAP values aligned to the same
+in `src/evaluation/explanation_metrics.py` can also evaluate SHAP values aligned to the same
 superpixel IDs and target. SHAP is currently unavailable in this repository.
 
 | Metric | Calculation | Typical preference |
